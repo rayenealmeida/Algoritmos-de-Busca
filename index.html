@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo das Buscas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top band">
+  <div class="brand">
+    <h1><svg class="deco" viewBox="0 0 120 48" aria-hidden="true"><path d="M60 30c-6-10-16-12-24-8 4-8 2-14-4-18 0 8-6 10-12 8 4 6 2 12-6 14 10 2 14 10 12 18 8-8 20-10 34-14zM60 30c6-10 16-12 24-8-4-8-2-14 4-18 0 8 6 10 12 8-4 6-2 12 6 14-10 2-14 10-12 18-8-8-20-10-34-14z" fill="currentColor"/><circle cx="60" cy="28" r="7" fill="currentColor"/><circle cx="57" cy="27" r="1.6" fill="var(--pink)"/><circle cx="63" cy="27" r="1.6" fill="var(--pink)"/><path d="M8 40l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="var(--pink)" transform="translate(0,-14) scale(.8)"/><path d="M108 6c2-3 7-3 7 2 0 4-7 8-7 8s-7-4-7-8c0-5 5-5 7-2z" fill="var(--pink)"/></svg>Jogo das Buscas</h1>
+    <p class="sub">Você é o algoritmo. Abra as gavetas certas, escolha o meio, ache a posição do hash, e veja cada passo virar código.</p>
+  </div>
+  <div class="chips" aria-live="polite">
+    <div class="chip"><span class="k">XP</span><b id="xp">0</b></div>
+    <div class="chip"><span class="k">Sequência</span><b id="streak">0</b></div>
+    <div class="chip"><span class="k">Patente</span><b id="rank">Estagiário</b></div>
+  </div>
+</header>
+
+<nav class="levels band scroll" id="levels" aria-label="Fases"></nav>
+
+<main class="band stage-wrap">
+  <section class="stage" aria-labelledby="ptitle">
+    <div class="prompt" id="prompt">
+      <h2 id="ptitle">Carregando…</h2>
+      <p id="ptext"></p>
+      <div class="formula" id="formula" hidden></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="answer" id="answer"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="controls" id="controls"></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="phead"><h3>Código</h3><div class="tabs" id="langs" role="group" aria-label="Linguagem"><button data-lang="c">C</button><button data-lang="py">Python</button></div></div>
+      <pre class="code" id="code"></pre>
+    </section>
+    <section class="panel">
+      <h3 id="logtitle">Registro dos passos</h3>
+      <div class="log scroll" id="log"></div>
+    </section>
+    <section class="panel">
+      <h3>Para a prova</h3>
+      <div class="tip" id="tip"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="band foot">
+  <p>Conteúdo baseado nos slides de ICC2 (Métodos de Busca), AVL e Rubro-Negra. Os números de cada rodada são sorteados: jogue várias vezes.</p>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
